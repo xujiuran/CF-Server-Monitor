@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Server Monitor</title>
+  <link rel="stylesheet" href="/assets/app.css" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora-blob b1"></span>
+    <span class="aurora-blob b2"></span>
+    <span class="aurora-blob b3"></span>
+    <span class="aurora-grid"></span>
+  </div>
+
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M16 2.8 27 9v14L16 29.2 5 23V9L16 2.8Z" stroke="url(#g)" stroke-width="1.8"/><path d="M11.5 16.2 15 19.6l6-7.2" stroke="url(#g)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g" x1="5" y1="3" x2="27" y2="29"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs></svg>
+      </div>
+      <div class="brand-text">
+        <h1 id="site-title">Server Monitor</h1>
+        <span class="brand-sub" id="site-sub">real-time fleet telemetry</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="pill online-pill" id="online-pill"><span class="dot"></span><span id="online-text">—</span></div>
+      <div class="clock" id="clock">--:--:--</div>
+      <button class="icon-btn" id="theme-toggle" title="切换明暗" aria-label="切换明暗">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.5 5.5 0 0 1-7.54-7.54A9 9 0 0 0 12 3Z"/></svg>
+      </button>
+      <a class="admin-link" href="/admin#/admin" target="_blank" rel="noopener">管理</a>
+    </div>
+  </header>
+
+  <main id="app" class="app">
+    <div class="skeleton-wrap">
+      <div class="skeleton hero"></div>
+      <div class="skeleton-grid">
+        <div class="skeleton card"></div><div class="skeleton card"></div><div class="skeleton card"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span class="footer-note" id="footer-note"></span>
+    <a class="powered" id="powered" href="https://github.com/huilang-me/CF-Server-Monitor/" target="_blank" rel="noopener">Powered by CF-Server-Monitor</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>
