@@ -1293,8 +1293,9 @@ html[data-theme="light"] .node-card {
 
 @media (max-width: 760px) {
   .hud-topbar { flex-wrap: wrap; padding: 12px 14px; }
-  .hud-controls { width: 100%; justify-content: space-between; }
+  .hud-controls { width: 100%; flex-wrap: wrap; justify-content: space-between; }
   #search-input { width: 140px; }
+  #search-input:focus { width: 165px; }
   .telemetry-matrix { grid-template-columns: 1fr; }
   .node-grid { grid-template-columns: 1fr; }
   .charts-grid { grid-template-columns: 1fr; }
