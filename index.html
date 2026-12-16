@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <title>AEGIS // Orbital Telemetry HUD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/app.css" />
+</head>
+<body>
+  <!-- Atmospheric Tactical Grid & Vignette -->
+  <div class="hud-backdrop" aria-hidden="true">
+    <div class="hud-grid-layer"></div>
+    <div class="hud-glow-left"></div>
+    <div class="hud-glow-right"></div>
+    <div class="hud-scanline"></div>
+  </div>
+
+  <!-- Top Aerospace Command Strip -->
+  <header class="hud-topbar">
+    <div class="hud-brand" id="brand-home" role="button" tabindex="0">
+      <div class="hud-emblem" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" stroke="var(--cyan)" stroke-width="1.5" fill="rgba(0,240,255,0.06)"/>
+          <polygon points="20,8 30,14 30,26 20,32 10,26 10,14" stroke="var(--cyan)" stroke-width="1" stroke-dasharray="3 2" opacity="0.6"/>
+          <circle cx="20" cy="20" r="4" fill="var(--cyan)"/>
+          <line x1="20" y1="2" x2="20" y2="10" stroke="var(--cyan)" stroke-width="1.2"/>
+          <line x1="20" y1="30" x2="20" y2="38" stroke="var(--cyan)" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <div class="hud-brand-info">
+        <div class="hud-brand-title" id="site-title">AEGIS TELEMETRY</div>
+        <div class="hud-brand-meta">
+          <span class="link-badge" id="ws-status"><span class="pulse-beacon"></span><span id="ws-label">SYNCING</span></span>
+          <span class="meta-sep">//</span>
+          <span class="sys-clock" id="hud-clock">--:--:-- UTC+8</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-controls">
+      <div class="search-shell">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="筛选节点 / 区域..." autocomplete="off" />
+      </div>
+
+      <div class="seg-group" role="group" aria-label="布局模式">
+        <button class="seg-btn active" id="view-grid-btn" title="战术卡片视图">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </button>
+        <button class="seg-btn" id="view-list-btn" title="紧凑矩阵视图">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        </button>
+      </div>
+
+      <button class="hud-icon-btn" id="theme-toggle" title="切换暗色/冰蓝战术模式" aria-label="切换明暗">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.5 5.5 0 0 1-7.54-7.54A9 9 0 0 0 12 3Z"/></svg>
+      </button>
+
+      <a class="hud-console-btn" href="/admin#/admin" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span>CONSOLE</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="app" class="hud-main">
+    <div class="boot-screen">
+      <div class="boot-ring"></div>
+      <div class="boot-text">INITIALIZING TELEMETRY UPLINK...</div>
+    </div>
+  </main>
+
+  <footer class="hud-footer">
+    <div class="footer-left">
+      <span class="footer-tag">AEGIS HUD // ORBITAL OPS</span>
+      <span id="footer-sync"></span>
+    </div>
+    <a class="powered-link" id="powered-link" href="https://github.com/huilang-me/CF-Server-Monitor/" target="_blank" rel="noopener">
+      Powered by CF-Server-Monitor
+    </a>
+  </footer>
+
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>
